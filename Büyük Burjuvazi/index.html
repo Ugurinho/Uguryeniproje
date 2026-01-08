@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Büyük Burjuvazi | Premium Otomotiv</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="screen">
+
+    <!-- MENÜ -->
+    <nav class="nav">
+<div class="logo">
+    <img src="images/logo.png" alt="Büyük Burjuvazi Logo">
+</div>
+
+
+        <div class="menu">
+            <a href="#">Ana Sayfa</a>
+            <a href="#">Kirala</a>
+            <a href="#">Açık Arttırma</a>
+            <a href="https://www.sahibinden.com/" target="_blank">Araç Bul</a>
+            <a href="https://web.whatsapp.com/" target="_blank">İletişim</a>
+
+        </div>
+    </nav>
+
+    <!-- ORTA ALAN -->
+    <div class="center-content">
+        <h1>BÜYÜK BURJUVAZİ</h1>
+        <p>Premium Araç Kiralama • Alım • Açık Arttırma</p>
+
+    <div class="search-box">
+       <input type="number" id="minPrice" placeholder="Min Fiyat">
+       <input type="number" id="maxPrice" placeholder="Max Fiyat">
+       <button onclick="searchCar()">Araç Bul</button>
+    </div>
+
+    </div>
+
+    <!-- ALT VİTRİN -->
+<div class="car-strip">
+
+<div class="car-box">
+    <img src="images/porchee.jpg">
+    <div class="car-info">
+        <h4>BMW M4</h4>
+        <p>12.000.00 TL / Gün</p>
+        <button>İncele</button>
+    </div>
+</div>
+
+
+<div class="car-box">
+    <img src="images/urus.jpg">
+    <div class="car-info">
+        <h4>Lamborghini Urus</h4>
+        <p>63.000.00 TL / Gün</p>
+        <button>İncele</button>
+    </div>
+</div>
+
+<div class="car-box">
+    <img src="images/bmw.jpg">
+    <div class="car-info">
+        <h4>BMW i8</h4>
+        <p>3.000.00 TL / Gün</p>
+        <button>İncele</button>
+    </div>
+</div>
+
+</div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span>© 2026 Büyük Burjuvazi Otomotiv</span>
+        <div>
+            <a href="#">KVKK</a>
+            <a href="#">Gizlilik</a>
+            <a href="#">Çerezler</a>
+        </div>
+    </footer>
+
+</section>
+<script>
+function searchCar() {
+    const min = document.getElementById("minPrice").value;
+    const max = document.getElementById("maxPrice").value;
+
+    let url = "https://www.sahibinden.com/otomobil?";
+
+    if (min) {
+        url += "price_min=" + min;
+    }
+
+    if (max) {
+        url += (min ? "&" : "") + "price_max=" + max;
+    }
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

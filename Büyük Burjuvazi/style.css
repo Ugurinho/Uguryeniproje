@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+/* TAM EKRAN */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* SCROLL KAPALI */
+}
+
+/* ANA SAHNE */
+.screen {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+        rgba(0,0,0,0.65),
+        rgba(0,0,0,0.85)
+    ),
+    url("images/arkaplan.jpg")
+    center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+}
+
+/* MENÜ */
+.nav {
+    height: 100px;
+    padding: 0 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.logo span {
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.menu a {
+    margin-left: 34px;
+    text-decoration: none;
+    color: white;
+    font-size: 19px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #ff2b2b;
+}
+
+/* ORTA */
+.center-content {
+    text-align: center;
+    animation: fadeUp 1.2s ease;
+}
+
+.center-content h1 {
+    font-size: 70px;
+    letter-spacing: 4px;
+}
+
+.center-content p {
+    font-size: 20px;
+    margin: 15px 0 40px;
+    opacity: 0.9;
+}
+
+/* ARAMA */
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.search-box input {
+    width: 200px;
+    height: 50px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 0 12px;
+}
+
+.search-box button {
+    width: 160px;
+    background: #ff2b2b;
+    border: none;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    transform: scale(1.05);
+}
+
+/* ALT ARAÇ ŞERİDİ */
+.car-strip {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.car-box {
+    width: 260px;
+    height: 140px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.4s;
+    position: relative; /* FİYAT YAZISI İÇİN EKLENDİ */
+}
+
+.car-box:hover {
+    transform: translateY(-10px);
+}
+
+/* FOOTER */
+.footer {
+    height: 60px;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    font-size: 13px;
+}
+
+.footer a {
+    color: #aaa;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+/* ANİMASYON */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.car-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fotoğraf taşmaz, orantılı */
+    border-radius: 12px;
+}
+/* BONUS: ARAÇ KUTUSU HOVER EFEKTİ */
+.car-box {
+    overflow: hidden; /* zoom taşmasın */
+}
+
+.car-box img {
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.car-box:hover img {
+    transform: scale(1.1);
+    filter: brightness(0.8);
+}
+/* ARAÇ FİYAT YAZISI */
+.price {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.75);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.5px;
+}
+.car-strip {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+.car-box {
+    width: 260px;
+    height: 150px;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+}
+.car-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.price {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+.car-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.car-info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px;
+    background: rgba(0,0,0,0.75);
+    text-align: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.car-info h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.car-info button {
+    margin-top: 5px;
+    padding: 6px 12px;
+    border: none;
+    background: #ff0000;
+    color: white;
+    cursor: pointer;
+}
+
+.car-box:hover .car-info {
+    opacity: 1;
+}
+/* LOGO IŞIK GEÇİŞ EFEKTİ */
+.logo {
+    position: relative;
+    overflow: hidden;
+}
+
+.search-box button {
+    box-shadow: 0 0 15px rgba(255, 43, 43, 0.6);
+}
+
+.search-box button:hover {
+    box-shadow: 0 0 30px rgba(255, 43, 43, 0.9);
+}
+.screen {
+    animation: pageFade 1s ease;
+}
+
+@keyframes pageFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@media (max-width: 768px) {
+    .center-content h1 {
+        font-size: 38px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .car-strip {
+        flex-direction: column;
+    }
+}
