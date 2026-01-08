@@ -18,8 +18,8 @@
 
         <div class="menu">
             <a href="#">Ana Sayfa</a>
-            <a href="#">Kirala</a>
-            <a href="#">Açık Arttırma</a>
+            <a href="https://www.tiktakkirala.com/" target="_blank">Kirala</a>
+            <a href="https://www.ikinciyeni.com/araba-acik-artirma" target="_blank">Açık Arttırma</a>
             <a href="https://www.sahibinden.com/" target="_blank">Araç Bul</a>
             <a href="https://web.whatsapp.com/" target="_blank">İletişim</a>
 
@@ -98,6 +98,23 @@ function searchCar() {
     if (max) {
         url += (min ? "&" : "") + "price_max=" + max;
     }
+
+    window.open(url, "_blank");
+}
+</script>
+<script>
+function searchCar() {
+    const min = document.getElementById("minPrice").value;
+    const max = document.getElementById("maxPrice").value;
+
+    if (min === "" && max === "") {
+        alert("Lütfen minimum veya maksimum fiyat giriniz");
+        return;
+    }
+
+    let url = "https://www.sahibinden.com/otomobil?";
+    if (min !== "") url += "price_min=" + min;
+    if (max !== "") url += "&price_max=" + max;
 
     window.open(url, "_blank");
 }
